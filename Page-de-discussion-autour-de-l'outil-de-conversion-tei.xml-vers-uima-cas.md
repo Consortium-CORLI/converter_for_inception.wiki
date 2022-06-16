@@ -6,9 +6,8 @@ Ce serait bien de pouvoir sélectionner plusieurs balises à supprimer en un cli
 
 ## Transformation de balises XML avec attributs en annotation
 En testant le convertisseur sur un fichier contenant des balises avec des attributs comme :
-<s type="phrase consigne" rend="glued" n="3">Elle habitait dans cette maison depuis longtemps.</s>
+  <s type="phrase consigne" rend="glued" n="3">Elle habitait dans cette maison depuis longtemps.</s>
 le fichier généré en sortie a conservé le type d'annotation mais seulement les deux derniers attributs (ici rend et n) : 
   <custom:s xmi:id="83" rend="glued" n="3" begin="2228" end="2287" sofa="1"/>
-
 Or ces informations font partie intégrante des annotations. Il faudrait qu'elles puissent être conservées sous la forme de traits associées à l'unité annotée, par ex : 
   <custom:s xmi:id="83" type="phrase consigne" rend="glued" n="3" begin="2228" end="2287" sofa="1"/>
