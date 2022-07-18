@@ -1,8 +1,10 @@
 = Welcome to the converter_for_inception wiki! =
-Ce wiki permet de récolter les retours utilisateurs p.r. à l'outil de conversion InceptionConverter créé par Louis Estève et disponible, pour l'instant, sur son github : [https://github.com/LouisEsteve/inception_converter_applet](https://github.com/LouisEsteve/inception_converter_applet)
+Ce wiki permet de récolter les retours utilisateurs p.r. à l'outil de conversion InceptionConverter créé par Louis Estève et disponible, pour l'instant, sur son github : https://github.com/LouisEsteve/inception_converter_applet
 
 == Choix des balises à ne pas prendre en compte ==
-Ce serait bien de pouvoir sélectionner plusieurs balises à supprimer en un clic car avec toutes les balises contenues dans le teiHeader, il faut faire plein de clics qu'il faut à chaque fois valider... 
+Ce serait bien de pouvoir sélectionner plusieurs balises à supprimer en un clic car avec toutes les balises contenues dans le teiHeader, il faut faire plein de clics qu'il faut à chaque fois valider...
+
+=> [LouisEsteve] Il n'est normalement pas nécessaire de décocher les balises non-concernées, l'outil ne vise que les balises dans les balises séparatrices de documents. Si vous sélectionnez <text> par exemple, <teiHeader> n'y est pas compris et devrait par conséquent être ignoré. De plus, même si vous gardez toutes les balises, vous pouvez décocher celles que vous ne souhaitez pas voir apparaitre une fois dans INCEpTION.
 
 == Transformation de balises XML avec attributs en annotation ==
 En testant le convertisseur sur un fichier contenant des balises avec des attributs comme :
@@ -11,3 +13,5 @@ le fichier généré en sortie a conservé le type d'annotation mais seulement l
   <custom:s xmi:id="83" rend="glued" n="3" begin="2228" end="2287" sofa="1"/>
 Or ces informations font partie intégrante des annotations. Il faudrait qu'elles puissent être conservées sous la forme de traits associées à l'unité annotée, par ex : 
   <custom:s xmi:id="83" type="phrase consigne" rend="glued" n="3" begin="2228" end="2287" sofa="1"/>
+
+=> [LouisEsteve] Cela a normalement été solutionné, `type` étant reservé, cela le met désormais en `type_`. Si d'autres problèmes ont lieu n'hésitez pas à passer par l'onglet "Problèmes" du GitHub et faire un ticket pour que nous ayons la notification et puissions réagir rapidement.
